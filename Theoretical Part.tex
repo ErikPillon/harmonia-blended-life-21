@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+
+\title{Harmonia Blended-Life 21 --- Theoretical Part:\\tariff, premium, sensitivity, policy value}
+\author{Group 11}
+\date{v7, 3 December 2026}
+
+\begin{document}
+\maketitle
+\setcounter{section}{1}
+
+\section{Technical basis and tariff components}\label{sec:basis}
+
+\subsection{What is priced}
+
+The Branch 21 core is a \textbf{mixed endowment on the life of parent A, to age 75}:
+\begin{itemize}
+  \item \textbf{death before 75:} a capital $C_D$ that funds the buy-out of the step-parent's usufruct;
+  \item \textbf{survival to 75:} a capital $C_M = kC_D$ that is converted into a 100\% reversible joint-and-survivor annuity on A and spouse B.
+\end{itemize}
+Premiums are annual, level and paid in advance while A is alive, at most until 75. An optional Branch 23 rider (20\% of the premium) is priced separately (section~\ref{sec:b23}). Notation: $x$ is A's age at issue, $y$ is B's age at issue, $n = 75 - x$, and $v = 1/(1+i)$.
+
+\subsection{Data the tariff uses}
+
+The tariff is meant to rest on public data.
+
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.6cm}X@{}}
+\toprule
+Input & Used for & Source (published) \\
+\midrule
+Regulatory mortality tables & $q_x$ for pricing and reserving & Royal Decree ``Life'' of 14 Nov 2003, art.\ 24 and annex 1, as amended for contracts from 21 Dec 2012: unisex table \textbf{XR} sets the minimum survival rates for life-type benefits (\S5, 1$^\circ$), unisex table \textbf{XK} the minimum death rates for death-type benefits (\S6, 1$^\circ$). Consolidated text on ejustice \\
+Population mortality, by sex & Experience check; ``men only'' sensitivity; old tables MR/FR, MK/FK & Statbel period life tables; Federal Planning Bureau prospective tables; FSMA experience tables of the insured population \\
+Maximum technical interest rate & Upper bound for $i$ & Ministerial order of 4 Sep 2025 (Belgian Official Gazette, 15 Sep 2025), under art.\ 216 of the law of 13 Mar 2016: 3.75\%, from 1 Jan 2026 \\
+Usufruct conversion tables & Sizing $C_D$ & Ministerial order of the Minister of Justice under Civil Code art.\ 4.64 \S\S~3 and 5, Belgian Official Gazette every July; one table for men, one for women; built from the average OLO rate (at least 1\%) and the Federal Planning Bureau prospective tables \\
+Premium tax & Billed premium & Annual tax on insurance operations, 2\% for life insurance taken out by natural persons (SPF Finances) \\
+Expense levels $\alpha, \beta, \gamma$ & Loadings & Insurer's own cost analysis; market levels visible in product information sheets (KID) and on Wikifin \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Tariff components}
+
+The premium is built in layers. Each layer adds the cost of one kind of cash flow:
+
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{3.8cm}X@{}}
+\toprule
+Premium & = previous layer + & Covers \\
+\midrule
+Net premium $P$ & expected benefits on the technical basis & death capital, maturity capital \\
+Inventory premium $P_{\text{inv}}$ & management costs $\gamma$ & running the contract until 75 (and the annuity, if guaranteed) \\
+Tariff premium $P_{\text{tar}}$ & acquisition cost $\alpha$ and collection loading $\beta$ & broker commission, set-up; collecting each premium \\
+Commercial premium $P_{\text{comm}}$ & policy fee $f$, surcharge for monthly or quarterly payment & administration of the payment method \\
+Billed premium & premium tax $\tau = 2\%$ & tax collected for the state \\
+\bottomrule
+\end{tabularx}
+
+The technical basis (mortality table and $i$) is first-order and prudent. Surplus on mortality, interest and costs is returned through profit sharing (section~6).
+
+\section{Premium formula}\label{sec:premium}
+
+\subsection{Mortality: one table, chosen by the sign of the sum at risk}\label{sec:mort}
+
+Every probability below comes from a single set of one-year rates $q_{x+t}$, so that ${}_tp_x = \prod_{s=0}^{t-1}(1-q_{x+s})$. Mixing tables for the same life (a death table for the term cover, a life table for the pure endowment and the premium annuity) breaks this: the probabilities no longer describe one person, and the policy value recursion of section~\ref{sec:pv} fails.
+
+Which table is prudent depends on the \textbf{sum at risk} in year $t+1$, $\;C_{D,t+1} - {}_{t+1}V$. A higher $q_{x+t}$ raises the premium exactly when the sum at risk is positive. So:
+\begin{itemize}
+  \item if $C_D > {}_tV$ for all $t$ (the expected case for level $C_D$ and $k<1$, checked year by year, section~\ref{sec:sar}), use the \textbf{death-type table} throughout the accumulation phase;
+  \item if the sum at risk changes sign, take the death-type rate in the years where it is positive and the life-type rate (XR) where it is negative. This still gives one rate per age.
+\end{itemize}
+The annuity at 75 carries longevity risk, so its factor uses the \textbf{life-type table XR}.
+
+XR and XK are \textbf{minimum} standards, not best estimates. They were set in 2012 as a 50-50 average of the older sex-specific tables (MR/FR, MK/FK), which rest on data from the 1990s. When the tables were introduced, an expert of the Insurance Commission found that XR understates the longevity of insured lives: it needs an age shift of about 3--4 years, and 8--9 years for voluntarily bought annuities. Insurers may, and should, use more prudent tables. For the annuity factor we therefore use XR with an age shift (or a prospective table), and say so in the report.
+
+\subsection{Building blocks}
+
+\[
+\ddot a_{x:\overline{n}|} = \sum_{t=0}^{n-1} v^t\,{}_tp_x, \qquad
+A^{1}_{x:\overline{n}|} = \sum_{t=0}^{n-1} v^{t+1}\,{}_tp_x\,q_{x+t}, \qquad
+{}_nE_x = v^n\,{}_np_x .
+\]
+These are the expected present values (EPV) of 1 per year while A is alive (at most $n$ payments), of 1 paid at the end of the year of death before 75, and of 1 paid at 75 if A is alive.
+
+\subsection{Death capital $C_D$}
+
+If A dies, B's usufruct on the estate can be converted. Its value is
+\[
+C_D = V_{\text{estate}}\cdot u_{\text{sex}}(y),
+\]
+where $u_{\text{sex}}(y)$ is the usufruct value per euro for a usufructuary of that sex and age $y$, read from the conversion table in force.
+\begin{itemize}
+  \item \textbf{Level} $C_D$ (base case): simple, and it over-insures slightly as B ages, which leaves a margin for growth of the estate.
+  \item \textbf{Decreasing} $C_{D,t+1} = C_D\,\rho_{t+1}$ with $\rho_{t+1} = u_{\text{sex}}(y+t+1)/u_{\text{sex}}(y)$ for death in year $t+1$: cheaper, but it must be fixed in the policy at issue (decision D2). The tables change every year with the OLO rate, so this schedule is an estimate, not a legal value. Level means $\rho_{t+1} = 1$.
+\end{itemize}
+\[
+\text{EPV}_{\text{death}} = \sum_{t=0}^{n-1} v^{t+1}\,{}_tp_x\,q_{x+t}\,C_{D,t+1} = C_D\,A^{\rho}, \qquad A^{\rho} = \sum_{t=0}^{n-1} v^{t+1}\,{}_tp_x\,q_{x+t}\,\rho_{t+1}\quad\big(= A^{1}_{x:\overline{n}|}\text{ if level}\big).
+\]
+
+If B dies before A, no usufruct remains. We still pay $C_D$ to A's heirs. Paying only while B is alive would make it a two-life benefit: cheaper, but harder to sell and to explain.
+
+For payment of the death capital at the moment of death instead of the end of the year, multiply the death part $\text{EPV}_{\text{death}}$ (only) by $i/\delta$ with $\delta = \ln(1+i)$ (deaths spread evenly over the year).
+
+\subsection{Survival capital $C_M$ and the annuity}\label{sec:cm}
+
+\textbf{Base case (D3): capital fixed at issue.} We guarantee $C_M = k\,C_D$ at 75 (decision D1):
+\[
+\text{EPV}_{\text{surv}} = C_M\,{}_nE_x = C_M\,v^n\,{}_np_x .
+\]
+
+\textbf{The survival ratio $k \ge 0$ is a hyperparameter of the product.} It is not derived from the technical basis: it is chosen at issue with the client (how much of the death cover should also be available as retirement capital at 75) and then stays fixed for the whole contract. Premiums and policy values are linear in $k$ (sections~\ref{sec:netp} and~\ref{sec:lin}), so the calculation is done once for the term part and once for the pure endowment part, and any $k$ follows by combining them. The only restriction on $k$ is the 130\% condition, and it \textbf{binds only for entry ages 67 and over}; below that, $k$ is free (section~\ref{sec:k130}).
+
+At 75 the capital buys the annuity at the conversion rates in force then (table XR, rate $i'$, payout cost $\gamma_{\text{pay}}$):
+\[
+R = \frac{C_M}{(1+\gamma_{\text{pay}})\,\ddot a^{\,\prime}_{\overline{75:y+n}|}}\ \text{ if B is alive,}\qquad R = \frac{C_M}{(1+\gamma_{\text{pay}})\,\ddot a^{\,\prime}_{75}}\ \text{ otherwise,}
+\]
+with the last-survivor factor $\ddot a_{\overline{u:w}|} = \ddot a_u + \ddot a_w - \ddot a_{u:w}$ and $\ddot a_{u:w} = \sum_{j\ge 0} v^j\,{}_jp_u\,{}_jp_w$ (independent lives). Primes mark the basis at age 75.
+
+\textbf{Option: annuity $R$ guaranteed at issue.} Then
+\[
+\text{EPV}_{\text{surv}} = R\,(1+\gamma_{\text{pay}})\,v^n\,{}_np_x\Big[{}_np_y\,\ddot a_{\overline{75:y+n}|} + (1-{}_np_y)\,\ddot a_{75}\Big],
+\]
+all on table XR and the rate $i$ of today. This guarantees $i$ and today's mortality until the death of the second spouse, possibly more than 50 years. It needs B's age and sex at issue, and should be loaded or offered only as an option. The premium split in $k$, the bound $k_{\max}$ and the policy values below cover the base case $C_M = kC_D$ only, not this option.
+
+\subsection{Net premium}\label{sec:netp}
+
+\[
+\Pi = \text{EPV}_{\text{death}} + \text{EPV}_{\text{surv}} \quad\text{(net single premium)}, \qquad
+P = \frac{\Pi}{\ddot a_{x:\overline{n}|}} \quad\text{(net annual premium)}.
+\]
+For $C_M = kC_D$:
+\[
+P = C_D\,\frac{A^{\rho} + k\,{}_nE_x}{\ddot a_{x:\overline{n}|}} \;=\; C_D\big(P^{T} + k\,P^{E}\big), \qquad P^{T} = \frac{A^{\rho}}{\ddot a_{x:\overline{n}|}},\quad P^{E} = \frac{{}_nE_x}{\ddot a_{x:\overline{n}|}},
+\]
+the net premiums per unit of the term cover and of the pure endowment.
+
+\subsection{Inventory and tariff premium}\label{sec:tar}
+
+With management cost $\gamma$ per year as a share of $C_D$ during accumulation:
+\[
+P_{\text{inv}} = P + \gamma\,C_D .
+\]
+The tariff premium follows from the equivalence principle on all cash flows. The insurer keeps $\beta$ of each premium for collection and pays the acquisition cost at issue (base case: $\alpha$ as a share of $C_D$):
+\[
+(1-\beta)\,P_{\text{tar}}\,\ddot a_{x:\overline{n}|} = \Pi + \gamma\,C_D\,\ddot a_{x:\overline{n}|} + \alpha\,C_D,
+\]
+\[
+\boxed{\;P_{\text{tar}} = \frac{1}{1-\beta}\left(P_{\text{inv}} + \frac{\alpha\,C_D}{\ddot a_{x:\overline{n}|}}\right)\;}
+\]
+The acquisition cost is spread over the expected number of premiums, so its yearly share grows with entry age.
+
+\emph{Variant.} Belgian commissions are often a share $\alpha'$ of the total contractual premiums, $\alpha' n P_{\text{tar}}$. Then
+\[
+P_{\text{tar}} = \frac{P_{\text{inv}}}{1 - \beta - \alpha' n/\ddot a_{x:\overline{n}|}} .
+\]
+Sections~\ref{sec:k130} and~\ref{sec:gross} use the base case, not this variant.
+
+\subsection{Commercial and billed premium}
+
+For payment in $m$ instalments a year, with surcharge $s_m$ ($s_1 = 0$) and yearly policy fee $f$:
+\[
+P_{\text{comm}} = (1+s_m)\,P_{\text{tar}} + f, \qquad P_{\text{billed}} = (1+\tau)\,P_{\text{comm}} = 1.02\,P_{\text{comm}} .
+\]
+
+\subsection{Branch 23 rider (optional)}\label{sec:b23}
+
+The formulas above apply to the Branch 21 core only; Branch 23 has no guaranteed rate or capital. If Branch 21 must stay 80\% of the premium:
+\[
+P_{\text{comm,total}} = \frac{P_{\text{comm,B21}}}{0.80}, \qquad P_{\text{comm,B23}} = 0.25\,P_{\text{comm,B21}} .
+\]
+After an entry fee $e$, $(1-e)\,P_{\text{comm,B23}}$ buys fund units; the fund value is paid on top of $C_D$ or $C_M$. The 2\% tax applies to the total premium.
+
+\subsection{Conditions the tariff must satisfy}\label{sec:cond}
+
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{5.6cm}X@{}}
+\toprule
+Condition & Requirement & Remark \\
+\midrule
+Technical rate & $i \le$ legal maximum (3.75\% for contracts over 8 years, from 2026) & Justify the chosen rate against OLO yields \\
+Withholding tax (30\%) & Contract longer than 8 years, \textbf{or} death cover at least 130\% of premiums paid (art.\ 21, 9$^\circ$ a CIR 92) & $n = 75 - x > 8$ iff $x \le 66$: exemption by the term, $k$ free. For $x \ge 67$ the 130\% condition must hold and caps $k$ (section~\ref{sec:k130}) \\
+Capital gains tax (from 1 Jan 2026) & 10\% on the gain of Branch 21/23 contracts paid at maturity or on surrender after 8 years, above an annual exemption of 10\,000 euro; death benefits are exempt & Affects $C_M$, not $C_D$. Whether conversion of $C_M$ into an annuity counts as a payout must be checked; mention it in the tax section of Part 1 \\
+Annuity taxation & Interest part taxed as movable income, fixed at 3\% of the capital given up (art.\ 20 CIR 92), at 30\%: 0.9\% of $C_M$ per year & Paid by the client, not part of the tariff \\
+Sum at risk & Sign of $C_{D,t+1} - {}_{t+1}V$ & Follows from the policy values (section~\ref{sec:pv}); decides the table (\ref{sec:mort}) \\
+Unisex pricing & One tariff for men and women & ``Men only'' is a sensitivity on the mortality assumption, not a separate tariff \\
+\bottomrule
+\end{tabularx}
+
+\subsection{The survival ratio $k$ and the 130\% condition}\label{sec:k130}
+
+\textbf{Entry age $x \le 66$.} The term $n = 75 - x$ is at least 9 years, so the contract is exempt through its term. The 130\% condition does not bind and $k$ is a \textbf{free hyperparameter} ($k \ge 0$). The group's value $k = 0.5$ is a reference choice; other values of $k$ are treated as a sensitivity. With $k < 1$ and level $C_D$ the sum at risk is expected to stay positive (\ref{sec:mort}, \ref{sec:sar}), which keeps one death-type table throughout.
+
+\textbf{Entry age $x \ge 67$.} The term is 8 years or less, so the exemption needs death cover of at least 130\% of the premiums paid. The bound below covers the Branch 21 core only; it ignores the premiums and fund value of the Branch 23 rider (treatment with the rider to verify). On death in year $t+1$, $t+1$ premiums have been paid:
+\[
+C_D\,\rho_{t+1} \;\ge\; 1.3\,(t+1)\,P_{\text{billed}}, \qquad t = 0,\dots,n-1 .
+\]
+With
+\[
+\pi = \min_{0\le t\le n-1}\frac{\rho_{t+1}}{t+1}\quad(\pi = 1/n \text{ if level: the last year binds}), \qquad c = \frac{(1+\tau)(1+s_m)}{1-\beta},
+\]
+the condition reads $P_{\text{billed}} \le \pi\,C_D/1.3$. By sections~\ref{sec:netp}--\ref{sec:tar} and the commercial premium formula, the billed premium is linear in $k$,
+\[
+P_{\text{billed}} = C_D\left[c\left(\frac{A^{\rho} + k\,{}_nE_x + \alpha}{\ddot a_{x:\overline{n}|}} + \gamma\right) + \frac{(1+\tau)f}{C_D}\right],
+\]
+so the condition is an upper bound on the hyperparameter:
+\[
+\boxed{\;k \;\le\; k_{\max}(x,y,\rho) = \frac{1}{{}_nE_x}\left[\ddot a_{x:\overline{n}|}\left(\frac{\pi}{1.3\,c} - \gamma - \frac{(1+\tau)f}{c\,C_D}\right) - A^{\rho} - \alpha\right]\;}
+\]
+\begin{itemize}
+  \item $k$ may be any value in $[0, k_{\max}]$; $k = k_{\max}$ gives the largest survival capital that keeps the exemption. Choosing $k > k_{\max}$ is possible, but the contract loses the exemption.
+  \item $k_{\max} < 0$ means the condition cannot be met at that age with these loadings, whatever $k$.
+  \item With the mixed XK/XR basis, $q$ depends on the sign of the sum at risk, which depends on $k$: compute $k_{\max}$ by iteration, starting from XK in every year.
+  \item If ``premiums paid'' excludes premium tax, drop the factor $(1+\tau)$ (to verify).
+  \item If one common $\bar k$ is used for all policies, it needs checking against $k_{\max}$ only for $x \ge 67$.
+\end{itemize}
+
+\section{Sensitivity: higher interest rate; men only}\label{sec:sens}
+
+One assumption changes at a time; starred quantities belong to the new basis. We take $C_D$ level and $C_M = kC_D$. The policy values ${}_tV$ are the \textbf{net} premium policy values on the original basis (section~\ref{sec:pv}), with ${}_0V = 0$, ${}_nV = C_M$ (just before payment) and
+\[
+({}_tV + P)(1+i) = {}_{t+1}V + q_{x+t}\,(C_D - {}_{t+1}V).
+\]
+Write the same recursion on the new basis, subtract, and sum the differences discounted with the new basis. Since ${}_tV^* - {}_tV$ vanishes at $t=0$ and $t=n$, this gives an exact expression for $P^* - P$ in each case.
+
+\subsection{Higher technical interest rate $i^* > i$}
+
+\[
+\boxed{\;(P^* - P)\,\ddot a^{\,*}_{x:\overline{n}|} = -(i^* - i)\sum_{t=0}^{n-1} v_*^{\,t+1}\,{}_tp_x\,({}_tV + P)\;}
+\]
+\begin{itemize}
+  \item Since ${}_tV + P > 0$, the net premium \textbf{falls}.
+  \item The saving is the extra interest earned on the funds held, ${}_tV + P$. A contract that builds up a large reserve (high $k$) is therefore more sensitive than a pure death cover.
+  \item A long term gives more years of extra interest, so one expects a larger relative effect for young entrants.
+  \item $\ddot a_{x:\overline{n}|}$ falls, so the acquisition term $\alpha C_D/\ddot a_{x:\overline{n}|}$ rises. This partly offsets the fall in $P$ within $P_{\text{tar}}$; $\gamma C_D$ is unchanged.
+  \item The insurer gives a larger guarantee, also on future premiums that it cannot yet invest (first challenge, section~7). $i^*$ may not exceed the legal maximum (section~\ref{sec:cond}).
+  \item For $x \ge 67$, $k_{\max}$ rises if the tariff premium, and hence the billed premium, falls for the relevant $k$ (section~\ref{sec:k130}); the fall in $P$ alone does not guarantee this.
+\end{itemize}
+
+\subsection{Only men insured}
+
+Since the Test-Achats ruling (2011) an EU insurer must charge the same premium to men and women. The question is therefore what happens when the unisex tariff meets a portfolio of men only, with $q^*_{x+t} > q_{x+t}$.
+\[
+\boxed{\;(P^* - P)\,\ddot a^{\,*}_{x:\overline{n}|} = \sum_{t=0}^{n-1} v^{t+1}\,{}_tp^*_x\,(q^*_{x+t} - q_{x+t})\,(C_D - {}_{t+1}V)\;}
+\]
+\begin{itemize}
+  \item If the sum at risk $C_D - {}_{t+1}V$ is positive in every year, as expected for $k<1$, the net premium \textbf{rises}.
+  \item Two effects oppose each other: the death part of the benefit becomes more expensive, the survival part cheaper. The sum at risk measures the net result.
+  \item The smaller $k$, the smaller the reserve, the larger the sum at risk and the sensitivity to mortality. For $k$ near 1 the sum at risk is small in the later years and the two effects largely cancel.
+  \item In $P_{\text{tar}}$ the acquisition term also rises, because $\ddot a^{\,*}_{x:\overline{n}|} < \ddot a_{x:\overline{n}|}$.
+  \item \textbf{Consequence.} A male portfolio on a unisex tariff is under-priced. The insurer can price on the expected portfolio mix, add a safety margin, or rely on prudent tables (XK for death-type, XR for life-type benefits; section~\ref{sec:mort} for how one table is chosen per age).
+\end{itemize}
+
+\subsection{Both changes together}
+
+The two effects have opposite signs: higher interest lowers the premium, male mortality raises it (under the sum-at-risk condition). The net sign depends on the size of each change, the entry age and $k$, and is settled numerically.
+
+\section{Policy value}\label{sec:pv}
+
+${}_tV$ is the \textbf{net premium policy value} at integer duration $t$, just before the premium due at $t$, given that A is alive. It uses the technical basis of the tariff (one rate per age, section~\ref{sec:mort}, and $i$) and the net premium $P$ of section~\ref{sec:netp}. Death capital $C_{D,t+1} = C_D\,\rho_{t+1}$, survival capital $C_M = kC_D$.
+
+\subsection{Prospective formula}
+
+The policy value is the EPV of future benefits minus the EPV of future net premiums:
+\[
+{}_tV = \sum_{j=0}^{n-t-1} v^{j+1}\,{}_jp_{x+t}\,q_{x+t+j}\,C_{D,t+j+1} \;+\; C_M\,{}_{n-t}E_{x+t} \;-\; P\,\ddot a_{x+t:\overline{n-t}|}, \qquad t = 0,\dots,n.
+\]
+For level $C_D$:
+\[
+\boxed{\;{}_tV = C_D\left(A^{1}_{x+t:\overline{n-t}|} + k\,{}_{n-t}E_{x+t}\right) - P\,\ddot a_{x+t:\overline{n-t}|}\;}
+\]
+and, inserting $P$ from section~\ref{sec:netp},
+\[
+{}_tV = C_D\left[A^{1}_{x+t:\overline{n-t}|} + k\,{}_{n-t}E_{x+t} - \big(A^{1}_{x:\overline{n}|} + k\,{}_nE_x\big)\frac{\ddot a_{x+t:\overline{n-t}|}}{\ddot a_{x:\overline{n}|}}\right].
+\]
+
+\subsection{Linearity in $k$}\label{sec:lin}
+
+Since $P = C_D(P^{T} + kP^{E})$,
+\[
+{}_tV = C_D\left({}_tV^{T} + k\,{}_tV^{E}\right),\qquad
+{}_tV^{T} = A^{1}_{x+t:\overline{n-t}|} - P^{T}\ddot a_{x+t:\overline{n-t}|},\qquad
+{}_tV^{E} = {}_{n-t}E_{x+t} - P^{E}\ddot a_{x+t:\overline{n-t}|},
+\]
+the policy values per unit of the term cover and of the pure endowment. ${}_tV^{T}$ is $0$ at both ends and stays small; ${}_tV^{E}$ grows from $0$ to $1$. The size of the reserve is therefore driven by the hyperparameter $k$, and one computation of ${}_tV^{T}$ and ${}_tV^{E}$ gives the policy value for every $k$, provided the choice of table (\ref{sec:mort}) does not change with $k$.
+
+\subsection{Boundary values}
+
+\begin{itemize}
+  \item \textbf{Issue, $t = 0$:} ${}_0V = \Pi - P\,\ddot a_{x:\overline{n}|} = 0$, by the equivalence principle that defines $P$.
+  \item \textbf{Maturity, $t = n$:} the sums are empty, ${}_0E_{75} = 1$ and $\ddot a_{75:\overline{0}|} = 0$, so ${}_nV = C_M = kC_D$ just before payment. The accumulation reserve then becomes the annuity reserve; since $C_M$ is converted at the rates in force at 75 (D3), the reserve does not jump: $C_M = R\,(1+\gamma_{\text{pay}})\,\ddot a^{\,\prime}$ (section~\ref{sec:cm}).
+  \item \textbf{Just after the premium at $t$:} ${}_tV + P$, the funds held during year $t+1$.
+  \item \textbf{On death in year $t+1$:} the reserve ${}_{t+1}V$ is released and $C_{D,t+1}$ is paid; the insurer's net cost is the sum at risk (\ref{sec:sar}).
+\end{itemize}
+
+\subsection{Retrospective formula}
+
+Split the equivalence equation at issue into cash flows before and after $t$. The EPV at issue of the flows after $t$ is ${}_tE_x\,{}_tV$, so
+\[
+{}_tV = \frac{1}{{}_tE_x}\left[P\,\ddot a_{x:\overline{t}|} - \sum_{j=0}^{t-1} v^{j+1}\,{}_jp_x\,q_{x+j}\,C_{D,j+1}\right]
+\quad\Big(= \frac{P\,\ddot a_{x:\overline{t}|} - C_D\,A^{1}_{x:\overline{t}|}}{{}_tE_x}\ \text{if level}\Big).
+\]
+It is the accumulated value of past premiums less past death costs, shared among the survivors. It equals the prospective value because premium and policy value use the same basis and ${}_0V = 0$; on a different basis (sections~\ref{sec:sens} and~6) the two differ by the accumulated surplus.
+
+\subsection{Recursion}
+
+Take the first year out of the prospective formula at $t$:
+\[
+{}_tV = v\,q_{x+t}\,C_{D,t+1} + v\,p_{x+t}\,{}_{t+1}V - P,
+\]
+that is,
+\[
+\boxed{\;({}_tV + P)(1+i) = q_{x+t}\,C_{D,t+1} + p_{x+t}\,{}_{t+1}V = {}_{t+1}V + q_{x+t}\left(C_{D,t+1} - {}_{t+1}V\right)\;}
+\]
+The funds held, accumulated for a year, pay the death capital to those who die and the next policy value to those who survive. Run backward from ${}_nV = C_M$ it gives every ${}_tV$, and ${}_0V = 0$ checks $P$; run forward from ${}_0V = 0$ it must end at $C_M$.
+
+The premium splits into a savings and a risk part:
+\[
+P = \underbrace{v\,{}_{t+1}V - {}_tV}_{\text{savings premium}} \;+\; \underbrace{v\,q_{x+t}\left(C_{D,t+1} - {}_{t+1}V\right)}_{\text{risk premium}} .
+\]
+
+\subsection{Sum at risk and the choice of table}\label{sec:sar}
+
+The sum at risk in year $t+1$ is $C_{D,t+1} - {}_{t+1}V$. For level $C_D$ and $k < 1$ we expect ${}_tV < C_D$ in every year, so that the sum at risk is positive and XK applies throughout. This is checked year by year: $k < 1$ alone is not a proof, since the policy value need not increase (for $k = 0$ it rises and returns to $0$). For $k \ge 1$, or a decreasing schedule $\rho$, the sum at risk may turn negative in some years; XR then applies in those years. Since ${}_tV$ itself depends on the $q$ used, iterate: start with XK in every year, compute $P$ and ${}_tV$, reassign the table year by year by the sign of the sum at risk, and repeat until the assignment no longer changes.
+
+\subsection{Between premium dates}
+
+For integer $t$ and $0 < h < 1$, no premium falls due before $t+1$, so
+\[
+{}_{t+h}V = v^{1-h}\left[{}_{1-h}q_{x+t+h}\,C_{D,t+1} + {}_{1-h}p_{x+t+h}\,{}_{t+1}V\right],
+\qquad {}_{1-h}q_{x+t+h} = \frac{(1-h)\,q_{x+t}}{1 - h\,q_{x+t}}\ \text{(UDD)}.
+\]
+In practice the linear approximation ${}_{t+h}V \approx (1-h)\,({}_tV + P) + h\,{}_{t+1}V$ is used.
+
+\subsection{Gross policy value (expenses included)}\label{sec:gross}
+
+With the expenses of section~\ref{sec:tar} ($\alpha C_D$ at issue, $\gamma C_D$ a year in advance, a share $\beta$ of each tariff premium), the gross policy value for $t = 0,\dots,n$, just after any acquisition cost, is
+\[
+{}_tV^{g} = \text{EPV of future benefits} + \gamma C_D\,\ddot a_{x+t:\overline{n-t}|} - (1-\beta)\,P_{\text{tar}}\,\ddot a_{x+t:\overline{n-t}|}.
+\]
+Since $(1-\beta)P_{\text{tar}} = P + \gamma C_D + \alpha C_D/\ddot a_{x:\overline{n}|}$,
+\[
+\boxed{\;{}_tV^{g} = {}_tV - \alpha\,C_D\,\frac{\ddot a_{x+t:\overline{n-t}|}}{\ddot a_{x:\overline{n}|}}\;}
+\]
+The difference is the part of the acquisition cost not yet recovered from future loadings (a Zillmer-type adjustment). ${}_0V^{g} = -\alpha C_D$ just after the cost is paid (and $0$ before it), ${}_nV^{g} = C_M$, and early values are negative; the reserve actually held is floored (course convention to check). Recursion:
+\[
+\left({}_tV^{g} + (1-\beta)P_{\text{tar}} - \gamma C_D - \alpha C_D\,\mathbf 1_{t=0}\right)(1+i) = q_{x+t}\,C_{D,t+1} + p_{x+t}\,{}_{t+1}V^{g},
+\]
+with ${}_0V^{g} = 0$ taken before the acquisition cost.
+
+\subsection{Policy values on the sensitivity bases}
+
+For the graphs with a higher interest rate or men-only mortality, both $P^*$ and ${}_tV^*$ are recomputed on the new basis with the formulas above; boundary values are again ${}_0V^* = 0$ and ${}_nV^* = C_M$.
+
+\end{document}

@@ -1,0 +1,26 @@
+# Extract of the official Belgian usufruct conversion tables 2026
+# Ministerial order of 1 July 2026 establishing the conversion tables of art. 4.64, paragraphs 3 and 5, Civil Code
+# Belgian Official Gazette 3 July 2026, numac 2026004861, p. 35933
+# Columns: Egx = generational (cohort) life expectancy (FPB), I = interest rate in %, Conv = usufruct value in % of full ownership
+sex,age,Egx,I,Conv
+F,45,42.95,2.72,68.42
+F,46,41.91,2.72,67.53
+F,47,40.86,2.72,66.60
+F,48,39.83,2.72,65.66
+F,49,38.80,2.72,64.70
+F,50,37.77,2.72,63.71
+F,51,36.75,2.72,62.70
+F,52,35.73,2.72,61.67
+F,53,34.73,2.72,60.62
+F,54,33.72,2.72,59.54
+F,55,32.73,2.72,58.45
+F,56,31.74,2.72,57.34
+F,57,30.75,2.72,56.19
+F,58,29.78,2.72,55.03
+F,59,28.81,2.72,53.84
+F,60,27.84,2.72,52.63
+F,72,16.91,2.53,34.46
+F,75,14.38,2.43,29.20
+M,72,14.83,2.45,30.16
+M,75,12.51,2.34,25.13
+M,78,10.35,2.22,20.33
