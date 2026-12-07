@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -505,6 +506,9 @@ def write(name, text):
 
 
 def macro(name, value):
+    # numbers are also used in math mode, where a bare comma adds a space: protect it
+    if re.fullmatch(r"[$\\\-+0-9,.%]+", str(value)):
+        value = str(value).replace(",", "{,}")
     return f"\\newcommand{{\\{name}}}{{{value}}}\n"
 
 
@@ -547,6 +551,21 @@ def main():
     for x in ENTRY_AGES:
         t = tb[x]
         numbers += macro(f"AcqShare{words[x]}", eur(t["alpha_share"], 2))
+
+    # ---- Worked steps for entry age 45, quoted in the derivations of the text ----
+    c, t = base[45], tb[45]
+    v_n = (1 + c.basis.i) ** (-c.n)
+    numbers += macro("WkA", f"{c.A:.4f}") + macro("WkE", f"{c.E:.4f}") + macro("Wka", f"{c.a:.4f}")
+    numbers += macro("WkVn", f"{v_n:.4f}") + macro("WkNpx", f"{c.E / v_n:.4f}")
+    # sum of the two rounded parts, so that the arithmetic shown in the text adds up
+    numbers += macro("WkPi", eur(round(c.cd * c.A, 2) + round(c.cm * c.E, 2), 2)) + macro("WkPiA", eur(c.cd * c.A, 2))
+    numbers += macro("WkPiE", eur(c.cm * c.E, 2))
+    numbers += macro("WkPinv", eur(t["P_inv"], 2)) + macro("WkAcqYear", eur(EXP["alpha"] * c.cd / c.a, 2))
+    numbers += macro("WkPcomm", eur(t["P_comm"], 2))
+    lhs = (c.V[0] + c.P) * (1 + c.basis.i)
+    numbers += macro("WkRecLHS", eur(lhs, 2)) + macro("WkqCD", eur(c.qv[0] * c.cd, 2))
+    numbers += macro("Wkq", f"{c.qv[0]:.6f}") + macro("WkVone", eur(c.V[1], 2))
+    assert abs((lhs - c.qv[0] * c.cd) / (1 - c.qv[0]) - c.V[1]) < 1e-8
 
     # ---- Table: sensitivity ----
     rows = []
@@ -631,7 +650,7 @@ def main():
         f"(a) Paid-up addition: $\\Delta C_D$ & {eur(ps['dCD_a'], 2)} \\\\",
         f"\\phantom{{(a) }}$\\Delta C_M = k\\,\\Delta C_D$ & {eur(ps['dCM_a'], 2)} \\\\",
         f"\\phantom{{(a) }}New guarantees $C_D$ / $C_M$ & {eur(CD + ps['dCD_a'])} / {eur(cps.cm + ps['dCM_a'])} \\\\",
-        f"(b) All to the maturity capital: $\\Delta C_M$ & {eur(ps['dCM_b'], 2)} \\\\",
+        f"(b) All to the survival capital: $\\Delta C_M$ & {eur(ps['dCM_b'], 2)} \\\\",
         f"(c) Same rate every year from year {PS_YEAR}: $C_D$ / $C_M$ at 75 & {eur(ps['CD_c'])} / {eur(ps['CM_c'])} \\\\",
     ]
     write("tab_ps.tex", "\n".join(rows) + "\n")
