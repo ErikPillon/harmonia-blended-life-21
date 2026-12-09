@@ -69,6 +69,7 @@
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{float}
+\usepackage{needspace}
 \floatplacement{figure}{H}
 \usepackage{caption}
 \captionsetup{labelformat=empty,font=small}
@@ -87,7 +88,7 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Harmonia Blended-Life 21},
-  pdfauthor={Life Insurance Mathematics project, Group 11; Rafael Krajewski-Siuda (r1149556), Erik Pillon (r1150517)},
+  pdfauthor={Life Insurance Mathematics project, Group 11; Vishal Kompalli (r1131200), Rafael Krajewski-Siuda (r1149556), Erik Pillon (r1150517)},
   colorlinks=true,
   linkcolor={black},
   filecolor={Maroon},
@@ -104,8 +105,9 @@
 \makeatother
 \subtitle{The usufruct-conversion endowment for blended families ---
 product, pricing, policy values and profit sharing}
-\author{Life Insurance Mathematics project, Group 11 \and Rafael
-Krajewski-Siuda (r1149556), Erik Pillon (r1150517)}
+\author{Life Insurance Mathematics project, Group 11\\[4pt]
+Vishal Kompalli (r1131200), Rafael Krajewski-Siuda (r1149556), Erik
+Pillon (r1150517)}
 \date{December 2026}
 
 \begin{document}
@@ -677,10 +679,10 @@ by the expected number of premium payments. \(P^T\) and \(P^E\) are the
 net premiums per euro of the term cover and of the pure endowment. With
 this premium the insurer expects neither a profit nor a loss.
 
-For entry age 45,
-\(\Pi = C_D A^{1}_{x:\overline{n}\rvert} + C_M\,{}_nE_x = 28{,}975.77 + 14{,}992.50 = 43{,}968.27\).
-Spread over \(\ddot a_{x:\overline{n}\rvert} = 19.9529\) expected
-payments, this gives \(P = 43{,}968.27/19.9529 =\) €2,203.60 a year.
+For entry age 45, the benefits are worth €43,968.27 at issue, and
+spreading this over the 19.95 premiums A is expected to pay gives a net
+premium of €2,203.60 a year.\footnote{\(\Pi = C_D A^{1}_{x:\overline{n}\rvert} + C_M\,{}_nE_x = 28{,}975.77 + 14{,}992.50 = 43{,}968.27\)
+  and \(P = 43{,}968.27/19.9529 = 2{,}203.60\).}
 
 \begin{longtable}[]{@{}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -790,13 +792,15 @@ instalments a year, with surcharge \(s_m\) (\(s_1 = 0\),
 P_{\text{comm}} = (1+s_m)\,P_{\text{tar}} + f, \qquad P_{\text{billed}} = (1+\tau)\,P_{\text{comm}} .
 \]
 
-For entry age 45 and yearly payment:
-\(P_{\text{inv}} = 2{,}203.60 + 100 = 2{,}303.60\); the acquisition cost
-adds
-\(\alpha C_D/\ddot a_{x:\overline{n}\rvert} = 2{,}000/19.9529 = 100.24\);
-so \(P_{\text{tar}} = (2{,}303.60 + 100.24)/0.96 =\) €2,504.00,
-\(P_{\text{comm}} = 2{,}504.00 + 30 = 2{,}534.00\) and
-\(P_{\text{billed}} = 1.02 \times 2{,}534.00 =\) €2,584.68.
+For entry age 45, the costs raise the net premium of €2,203.60 to a
+tariff premium of €2,504.00, and with the policy fee and the premium tax
+the family pays €2,584.68 a year. Table 6 shows every layer for the three
+entry ages.\footnote{Entry age 45, yearly payment:
+  \(P_{\text{inv}} = 2{,}203.60 + 100 = 2{,}303.60\);
+  \(\alpha C_D/\ddot a_{x:\overline{n}\rvert} = 2{,}000/19.9529 = 100.24\);
+  \(P_{\text{tar}} = (2{,}303.60 + 100.24)/0.96 = 2{,}504.00\);
+  \(P_{\text{comm}} = 2{,}504.00 + 30 = 2{,}534.00\);
+  \(P_{\text{billed}} = 1.02 \times 2{,}534.00 = 2{,}584.68\).}
 
 \begin{longtable}[]{@{}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
@@ -1045,10 +1049,11 @@ Substituting in (5.1) gives
 interest, pays the death capital to those who die and the next reserve
 to those who survive.
 
-For entry age 45, in the first year:
-\((0 + 2{,}203.60) \times 1.021 = 2{,}249.88\), of which
-\(q_{45}C_D = 368.05\) pays for the deaths, so
-\({}_1V = (2{,}249.88 - 368.05)/(1-0.003681) = 1{,}888.78\). Run
+For entry age 45, the first premium with one year of interest pays for
+the expected deaths and leaves a reserve of €1,888.78 for each survivor
+at the end of the first year.\footnote{\((0 + 2{,}203.60) \times 1.021 = 2{,}249.88\),
+  of which \(q_{45}C_D = 368.05\) pays for the deaths, so
+  \({}_1V = (2{,}249.88 - 368.05)/(1-0.003681) = 1{,}888.78\).} Run
 backward from \({}_nV = C_M\), the recursion gives every \({}_tV\); run
 forward from \({}_0V = 0\), it must end at \(C_M\). It also splits each
 premium into a savings part and a risk part: \[
@@ -1631,47 +1636,114 @@ turns into the annuity without a gap.
 \section{9 Another use of the product and two
 challenges}\label{another-use-of-the-product-and-two-challenges}}
 
-\hypertarget{another-situation-where-it-fits}{%
-\subsection{9.1 Another situation where it
-fits}\label{another-situation-where-it-fits}}
+The previous sections priced Harmonia for one specific problem. This
+section steps back. It shows that the same contract solves a second,
+closely related problem, and it names the two risks that matter most,
+both for the insurer and for the families who buy the product.
 
-The same structure suits the \textbf{succession of a family business}.
-Suppose A owns the shares of a company that the children of a first
-marriage will run, and A has remarried. If A dies, the new spouse
-receives the usufruct of the shares (their dividends and, by default,
-the voting rights), while the children hold the bare ownership: those
-who run the company do not control it. A death capital equal to the
-value of the usufruct lets the children buy it out at once, without
-selling shares or taking cash out of the company. If A reaches 75, the
-survival capital funds a joint annuity for A and the spouse, so their
-retirement income no longer depends on dividends from a company they no
-longer manage. The only change is the size of \(C_D\), now set from the
-value of the shares.
+\hypertarget{another-situation-where-it-fits}{%
+\subsection{9.1 Another situation where it fits: a family
+business}\label{another-situation-where-it-fits}}
+
+\textbf{The situation.} Parent A owns a family company. The children of
+A's first marriage already work in it and are expected to take it over,
+and A has remarried. If A dies first, the shares follow the same
+inheritance rule as the family home: the new spouse receives the
+usufruct of the shares, and the children receive the bare ownership.
+
+\textbf{Why this is a problem.} The usufruct carries the dividends and,
+unless the articles of association say otherwise, the voting rights at
+the general meeting. The children run the company day to day, but the
+spouse decides on the dividends and on the board. Their interests
+differ: the spouse lives on the dividends, while the children want to
+reinvest the profits. Buying out the usufruct would end the conflict,
+but the children rarely have the cash, and taking it out of the company
+weakens it just when its founder is gone.
+
+\textbf{How Harmonia helps.} The contract works exactly as for the
+blended family of section 1:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{If A dies before 75}, the death capital lets the children buy
+  out the spouse's usufruct at once, at the value of the official
+  conversion table. The spouse receives cash instead of a stake in a
+  company the spouse does not run, and the children obtain full control.
+\item
+  \textbf{If A reaches 75}, the survival capital funds a joint annuity
+  for A and the spouse. Their retirement income then comes from the
+  insurer rather than from dividends, which leaves the company free to
+  reinvest.
+\end{itemize}
+
+\textbf{What changes.} Only the size of the death capital, which is now
+the value of the usufruct on the shares:
+\(C_D = V_{\text{shares}}\cdot u_{\text{sex}}(y)\). For shares worth
+€1,000,000 and a spouse who is a woman of 60, the 2026 table gives a
+coefficient of 52.63\%, so \(C_D\) is about €526,000. The premium, the
+policy value and the checks of sections 4 to 7 apply unchanged, in
+proportion to \(C_D\).
 
 \hypertarget{two-important-challenges}{%
 \subsection{9.2 Two important
 challenges}\label{two-important-challenges}}
 
-\textbf{1. A long interest-rate guarantee.} Harmonia guarantees 2.10\%
-on all future premiums for up to 30 years (section 7.4), and the
-conversion at 75 extends the commitment over the lifetime of the second
-spouse. If market rates fall below 2.10\%, the insurer must still credit
-the guaranteed rate on premiums it has not received yet. Section 6.1
-shows how much is at stake: one percentage point of interest changes the
-premium of a 45-year-old by 10\%. The insurer must match these long
-liabilities with long assets, keep the technical rate prudent, and leave
-the upside to profit sharing.
+Both challenges come from the long horizon of the contract: up to 30
+years of premiums, followed by an annuity that may be paid for another
+25 years or more.
 
-\textbf{2. Keeping the death capital in line with the usufruct.} The
-amount the children will need depends on the value of the estate and on
-the conversion table in force at A's death, which changes every year
-with bond yields and life expectancy. Both are outside the control of
-the family and of the insurer. A level \(C_D\) fixed at issue may become
-too small if the estate grows or if rates fall (a lower \(I\) raises the
-usufruct value), and too large in the opposite case. Harmonia should
-therefore review the cover with the family regularly and offer an option
-to raise \(C_D\), with a new medical check above some limit to avoid
-anti-selection.
+\textbf{Challenge 1: a long interest-rate guarantee.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{What it is.} Harmonia guarantees 2.10\% on all premiums,
+  including those it will only receive in the future (section 7.4), and
+  uses the same rate to convert \(C_M\) into an annuity at 75.
+\item
+  \emph{Why it matters.} If market rates fall below 2.10\%, the insurer
+  must still credit 2.10\% on money it can only invest at lower rates.
+  The amounts are not small: section 6.1 shows that one percentage point
+  of interest is worth about 10\% of the premium for a 45-year-old, or
+  about €228 a year on the net premium for \(C_D =\) €100,000.
+\item
+  \emph{How to manage it.} Invest the reserves in long bonds whose
+  duration matches the liabilities, so that the money already received
+  earns a locked-in rate; keep the technical rate well below market
+  yields (2.10\% against a legal maximum of 3.75\%); and return any
+  upside through profit sharing, which is guaranteed only once it has
+  been granted.
+\end{itemize}
+
+\textbf{Challenge 2: keeping the death capital in line with the
+usufruct.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{What it is.} The children will need the value of the usufruct at
+  the moment A dies, not at the start of the contract. That value
+  depends on three things that change over time: the value of the
+  estate, B's age, and the conversion table, which is updated every July
+  with new bond yields and new life expectancies.
+\item
+  \emph{Why it matters.} As B ages, her usufruct is worth less, so a
+  level \(C_D\) slowly over-insures, which works in the family's favour.
+  Three changes work the other way. If the estate grows, the usufruct
+  grows with it. If bond yields rise, the rate \(I\) in the table rises,
+  and so does the value of the usufruct, because the income B receives
+  is worth more. If a new projection raises life expectancy, B is
+  expected to receive that income for longer. In each case a level
+  \(C_D\) fixed at issue can become too small, and the children may again
+  lack the cash the product was meant to provide.
+\item
+  \emph{How to manage it.} Review the cover with the family regularly,
+  for example every five years or whenever the estate changes, using the
+  same calculation tool as at the sale (section 1.3); and offer an
+  option to raise \(C_D\) at the tariff then in force, with a new medical
+  check above a set amount to avoid anti-selection.
+\end{itemize}
 
 \hypertarget{appendix-a.-questions-of-the-assignment-and-where-they-are-answered}{%
 \section{Appendix A. Questions of the assignment and where they are
@@ -1682,68 +1754,40 @@ product) is summarised in section 1; this report answers Parts 2 and 3
 in full.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3889}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1944}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4167}}@{}}
-\caption{Table 15: Assignment questions, where they are answered, and
-the short answer.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3000}}@{}}
+\caption{Table 15: Assignment questions and where they are
+answered.}\tabularnewline
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Question
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Where
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Short answer
-\end{minipage} \\
+Question & Where \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Question
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Where
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Short answer
-\end{minipage} \\
+Question & Where \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{\emph{Part 2: the tariff}} & & \\
+\textbf{\emph{Part 2: the tariff}} & \\
 ``Describe the tariff components and give in detail the formula to
-calculate the premium of the insurance.'' & Sections 2, 3, 4.1--4.3 &
-Net premium (4.1) plus management, acquisition and collection costs
-(4.2), policy fee, monthly surcharge and premium tax (table 4). \\
-``Calculate basic premium for 3 different ages.'' & Section 4.2, table 5
-& Net premium €2,203.60, €3,558.93 and €6,968.85 a year at 45, 55 and 65
-(\(C_D =\) 100,000, \(k = 0.5\)). \\
+calculate the premium of the insurance.'' & Sections 2, 3 and 4.1--4.3 \\
+``Calculate basic premium for 3 different ages.'' & Section 4.2, table 5 \\
 ``Describe impact on tariff by an increasing interest rate, if there
-were only men insured.'' & Section 6, tables 10--12 & \(i^* = 3.10\%\):
-tariff −3 to −9\%, most for the young. Men only: +8 to +11\%, because
-the sum at risk is positive. \\
-``Calculate the tariff premium.'' & Section 4.3, table 6 & €2,504.00,
-€3,956.75 and €7,623.38; billed €2,584.68, €4,066.48 and €7,806.45. \\
-\textbf{\emph{Part 3: policy value, profit sharing and guarantee}} &
-& \\
+were only men insured.'' & Section 6, tables 10--12 \\
+``Calculate the tariff premium.'' & Section 4.3, table 6 \\
+\textbf{\emph{Part 3: policy value, profit sharing and guarantee}} & \\
 ``Give the formula for policy value and calculate the policy value
-during the contract.'' & Sections 5.1--5.3, table 9 & Prospective
-formula (5.1), recursion (5.2) and retrospective formula (5.3); from
-\({}_0V = 0\) to \({}_nV = C_M\). \\
+during the contract.'' & Sections 5.1--5.3, table 9 \\
 ``Make a graph of the evolution of the policy value, make a graph with a
 higher interest rate, and a third graph if only insured men.'' & Figures
-1, 3, 4 & Higher rate: lower policy value; men only: higher. All curves
-end at \(C_M\). Figure 2 adds the gross value. \\
+1, 3 and 4 (figure 2: gross policy value) \\
 ``Give an example of granting profit sharing after the fifth year and
-calculate the impact on the insured guarantees.'' & Section 7, table 13
-& €146.60 at \(t = 5\) (entry age 55) raises \(C_D\) by €271.65 and
-\(C_M\) by €135.82. \\
+calculate the impact on the insured guarantees.'' & Section 7, table 13 \\
 ``Indicate which type of guaranteed system your insurance is.'' &
-Section 7.4 & Guarantee on all future premiums. \\
+Section 7.4 \\
 ``Give another example when this can be a suitable solution.'' & Section
-9.1 & Succession of a family business with a usufruct on the shares. \\
-``Give 2 important challenges for your insurance.'' & Section 9.2 & The
-long interest-rate guarantee, and keeping \(C_D\) in line with the
-usufruct value. \\
+9.1 \\
+``Give 2 important challenges for your insurance.'' & Section 9.2 \\
 \end{longtable}
 
 \hypertarget{appendix-b.-mortality-tables}{%
@@ -1781,6 +1825,7 @@ FK & 0.999257048061 & 0.999902624311 & 1.118239062025 \\
 FR & 0.999669730966 & 0.999951440172 & 1.116792453830 \\
 \end{longtable}
 
+\Needspace{10\baselineskip}
 \begin{longtable}[]{@{}rrrrrrr@{}}
 \caption{Table 17: One-year death rates \(1000\,q_x\).}\tabularnewline
 \toprule\noalign{}
